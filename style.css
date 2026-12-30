@@ -120,7 +120,13 @@ h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
 @media (max-width:760px){
   .hero-text,.praxis-head,.leist-grid,.team-head,.jobs-head,.kontakt{grid-template-columns:1fr}
   .top-cta{display:none} .logo img{height:2.9rem}
-  .hero-img img{aspect-ratio:4/5;object-position:47% 50%}
+  /* Mobil: Bild zuerst, Überschrift noch im ersten Bildschirm; Termin/Jobs übernimmt das Dock */
+  .hero{display:flex;flex-direction:column;padding-top:0}
+  .hero-img{order:-1;margin:0 calc(.6rem - var(--pad)) 1.6rem}
+  .hero-img img{aspect-ratio:auto;height:clamp(16rem,calc(100svh - 16.5rem),38rem);object-position:47% 50%}
+  .hero-text{gap:1.4rem;margin-bottom:0}
+  .hero-side p{margin-bottom:0}
+  .hero .btns{display:none}
   .facts{grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem}
   .facts strong{font-size:1.25rem}
   .gallery{grid-template-columns:1fr} .gallery img{height:auto;aspect-ratio:5/4}
@@ -129,7 +135,8 @@ h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
   .benefits{grid-template-columns:1fr} .b-photo{grid-column:auto;min-height:22rem}
   .b-plain,.b-plain:nth-child(n){border-left:0;border-bottom:1px solid var(--line)} .b-plain:last-child{border-bottom:0}
   .foot{padding-bottom:7rem} .foot a:first-child{margin-left:0}
-  .dock{position:fixed;z-index:15;left:50%;translate:-50%;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;gap:.3rem;padding:.3rem;background:var(--ink);border-radius:99px}
+  .dock{position:fixed;z-index:15;left:50%;translate:-50%;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;gap:.3rem;padding:.3rem;background:var(--ink);border-radius:99px;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+  .dock.away{transform:translateY(calc(100% + 3rem));visibility:hidden}
   .dock a{color:var(--ivory);text-decoration:none;font-weight:550;padding:.75rem 1.5rem;border-radius:99px}
   .dock a:first-child{background:var(--orange);color:var(--ink)}
 }
