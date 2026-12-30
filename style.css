@@ -120,13 +120,14 @@ h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
 @media (max-width:760px){
   .hero-text,.praxis-head,.leist-grid,.team-head,.jobs-head,.kontakt{grid-template-columns:1fr}
   .top-cta{display:none} .logo img{height:2.9rem}
-  /* Mobil: Bild zuerst, Überschrift noch im ersten Bildschirm; Termin/Jobs übernimmt das Dock */
+  /* Mobil: Bild, Überschrift und Buttons im ersten Bildschirm; das Dock kommt erst, wenn die Buttons weg sind */
   .hero{display:flex;flex-direction:column;padding-top:0}
   .hero-img{order:-1;margin:0 calc(.6rem - var(--pad)) 1.6rem}
-  .hero-img img{aspect-ratio:auto;height:clamp(16rem,calc(100svh - 16.5rem),38rem);object-position:47% 50%}
-  .hero-text{gap:1.4rem;margin-bottom:0}
-  .hero-side p{margin-bottom:0}
-  .hero .btns{display:none}
+  .hero-img img{aspect-ratio:auto;height:clamp(13rem,calc(100svh - 20.8rem),38rem);object-position:47% 50%}
+  .hero-text,.hero-side{display:contents}
+  .hero .btns{gap:.5rem;margin:1.4rem 0 2rem}
+  .hero .btn{flex:1 1 auto;justify-content:center;padding-inline:.7rem;font-size:.97rem}
+  .hero-side p{order:1;margin-bottom:0}
   .facts{grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem}
   .facts strong{font-size:1.25rem}
   .gallery{grid-template-columns:1fr} .gallery img{height:auto;aspect-ratio:5/4}

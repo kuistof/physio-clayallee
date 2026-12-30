@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/cl.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -159,7 +159,7 @@ const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.t
 b.onclick=()=>set(!n.classList.contains('open'));
 n.onclick=e=>{if(e.target.closest('a'))set(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-const d=document.querySelector('.dock'),dock=()=>d.classList.toggle('away',scrollY<60);
+const d=document.querySelector('.dock'),hb=document.querySelector('.hero .btns'),dock=()=>d.classList.toggle('away',hb.getBoundingClientRect().bottom>72);
 dock();addEventListener('scroll',dock,{passive:true});
 </script>
 </body>
